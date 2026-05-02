@@ -1,0 +1,324 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.profile-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: $spacing-large $spacing-medium;
+  
+  &__title {
+    font-size: $font-size-xxlarge;
+    margin-bottom: 64px;
+  }
+  
+  &__loading {
+    text-align: center;
+    padding: $spacing-xxlarge;
+  }
+
+  @include mobile {
+    &__title {
+      font-size: 24px;
+      margin-bottom: 40px;
+    }
+  }
+}
+
+.profile-tabs {
+  @include flex(row, flex-start, center);
+  margin-bottom: 72px;
+  gap: 64px;
+  
+  &__btn {
+    padding: 8px 0;
+    background: none;
+    border: none;
+    color: $color-text-primary;
+    font-size: 24px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    outline: none;
+    
+    &:hover, &:focus, &:focus-visible {
+      color: $color-text-primary;
+    }
+    
+    &--active {
+      color: $color-text-primary;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #dc5dfc;
+      }
+    }
+
+    &:not(.profile-tabs__btn--active):focus::after,
+    &:not(.profile-tabs__btn--active):focus-visible::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: rgba(220, 93, 252, 0.5); // Полупрозрачный фиолетовый
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+
+  @include mobile {
+    gap: 24px;
+
+    &__btn {
+      font-size: 20px;
+    }
+  }
+}
+
+.profile-content {
+  min-height: 400px;
+}
+
+.profile-favorites {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+    gap: 40px;
+  }
+  
+  &__loading {
+    text-align: center;
+    padding: $spacing-xxlarge;
+  }
+  
+  &__empty {
+    margin-top: $spacing-xlarge;
+    text-align: center;
+    color: $color-text-secondary;
+    font-size: $font-size-medium;
+  }
+
+  @include mobile {
+    &__grid {
+      display: flex;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      gap: 16px;
+
+      &::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $color-primary;
+        border-radius: 4px;
+      }
+
+      .favorite-movie-card {
+        flex: 0 0 auto;
+        width: 140px;
+      }
+    }
+  }
+}
+
+.favorite-movie-card {
+  position: relative;
+  border-radius: $border-radius-medium;
+  overflow: visible;
+  background-color: rgba(30, 30, 30, 0.7);
+  cursor: pointer;
+  transition: transform 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover, &:focus, &:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 0 80px 0 rgba(255, 255, 255, 0.33);
+    border: 1px solid #FFF;
+  }
+  
+  &__poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    height: 100%;
+    border-radius: 8px;
+  }
+  
+  &__title {
+    padding: $spacing-small $spacing-small 0;
+    font-weight: 500;
+    @include text-ellipsis;
+  }
+  
+  &__year {
+    padding: 0 $spacing-small $spacing-small;
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+  }
+  
+  &__delete {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 40px;
+    height: 40px;
+    border-radius: $border-radius-circle;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: none;
+    @include flex-center;
+    font-size: 18px;
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, background-color 0.3s ease, visibility 0.3s ease, transform 0.3s ease, color 0.3s ease;
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &:hover, &:focus, &:focus-visible {
+      background-color: #67a5eb;
+      color: white;
+    }
+    
+    .favorite-movie-card:hover &, .favorite-movie-card:focus &, .favorite-movie-card:focus-visible &, &:focus, &:focus-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+  }
+
+  @include mobile {
+    width: 140px;
+
+    &__delete {
+      width: 24px;
+      height: 24px;
+      top: -8px;
+      right: -8px;
+      font-size: 14px;
+    }
+  }
+}
+
+.profile-settings {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin-right: 16px;
+    flex-shrink: 0;
+
+    &--email {
+      background-color: rgba(255, 255, 255, .5);
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__label {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  &__value {
+    font-size: 18px;
+    color: white;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  &__actions {
+    margin-bottom: 64px;
+  }
+  
+  &__logout-button {
+    background-color: #67a5eb;
+    border-radius: 28px;
+    color: white;
+    font-size: 18px;
+    padding: 16px 48px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover, &:focus, &:focus-visible, &:active {
+      background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419) !important;
+    }
+  }
+
+  @include mobile {
+    gap: 40px;
+    &__label {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    &__value {
+      font-size: 18px;
+    }
+
+    &__avatar {
+      width: 48px;
+      height: 48px;
+      font-size: 16px;
+
+      &--email {
+        img {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+
+    &__logout-button {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 24px;
+
+    &:hover, &:focus, &:focus-visible, &:active {
+      background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419) !important;
+    }
+    }
+  }
+}

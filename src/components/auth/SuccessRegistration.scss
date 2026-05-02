@@ -1,0 +1,21 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.success-registration {
+  text-align: center;
+  
+  &__title {
+    font-size: $font-size-large;
+    margin-bottom: $spacing-medium;
+    color: #333;
+  }
+  
+  &__text {
+    margin-bottom: $spacing-large;
+    color: #555;
+  }
+  
+  button {
+    width: 100%;
+  }
+}

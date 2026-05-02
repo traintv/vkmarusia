@@ -1,0 +1,111 @@
+@import 'variables';
+
+// Медиа запросы
+@mixin mobile {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$breakpoint-tablet}) and (max-width: #{$breakpoint-desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-desktop}) {
+    @content;
+  }
+}
+
+// Флекс контейнер
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+}
+
+// Центрирование с помощью флекса
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Абсолютное позиционирование
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Эллипсис для текста
+@mixin text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Ограничение строк текста
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Стиль для кнопок
+@mixin button-base {
+  font-family: $font-family-primary;
+  font-size: $font-size-normal;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: $border-radius-medium;
+  padding: $spacing-small $spacing-medium;
+  text-align: center;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Стиль для inputs
+@mixin input-base {
+  font-family: $font-family-primary;
+  font-size: $font-size-normal;
+  border-radius: $border-radius-medium;
+  padding: $spacing-small $spacing-medium;
+  background: transparent;
+  border: 1px solid $color-text-secondary;
+  color: $color-text-primary;
+  width: 100%;
+  transition: border-color 0.2s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+  
+  &::placeholder {
+    color: $color-text-secondary;
+  }
+}
+
+// Гладкий переход
+@mixin smooth-transition($properties: all, $duration: 0.3s, $timing: ease) {
+  transition: $properties $duration $timing;
+}
+
+// Стиль для карточки
+@mixin card-base {
+  background-color: rgba(30, 30, 30, 0.7);
+  border-radius: $border-radius-medium;
+  overflow: hidden;
+}

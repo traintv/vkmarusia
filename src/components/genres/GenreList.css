@@ -1,0 +1,16 @@
+.genre-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 40px;
+  row-gap: 64px;
+}
+.genre-list__loading {
+  text-align: center;
+  padding: 60px;
+  grid-column: 1/-1;
+}
+@media (max-width: 767px) {
+  .genre-list {
+    row-gap: 24px;
+  }
+}/*# sourceMappingURL=GenreList.css.map */

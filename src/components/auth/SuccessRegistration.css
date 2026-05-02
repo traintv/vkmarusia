@@ -1,0 +1,15 @@
+.success-registration {
+  text-align: center;
+}
+.success-registration__title {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #333;
+}
+.success-registration__text {
+  margin-bottom: 24px;
+  color: #555;
+}
+.success-registration button {
+  width: 100%;
+}/*# sourceMappingURL=SuccessRegistration.css.map */

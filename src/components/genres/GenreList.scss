@@ -1,0 +1,19 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.genre-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 40px;
+  row-gap: 64px;
+  
+  &__loading {
+    text-align: center;
+    padding: $spacing-xxlarge;
+    grid-column: 1 / -1;
+  }
+
+  @include mobile {
+    row-gap: 24px;
+  }
+}

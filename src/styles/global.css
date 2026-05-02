@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap");
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Play", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  background: transparent;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(39, 135, 245, 0.2), rgba(163, 147, 245, 0.2)), linear-gradient(180deg, #000, #272424);
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+a:hover {
+  color: #67a5eb;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+button:focus {
+  outline: none;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 48px;
+}
+
+h2 {
+  font-size: 40px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+ul, ol {
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #67a5eb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #67a5eb;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1040;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 64px;
+  padding-left: 40px;
+  padding-right: 40px;
+  max-width: 99%;
+  width: 500px;
+  max-height: 100vh;
+  overflow-y: auto;
+  z-index: 1050;
+}
+
+.btn {
+  font-family: "Play", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn--primary {
+  background-color: #67a5eb;
+  color: white;
+}
+.btn--primary:hover {
+  background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419);
+}
+.btn--secondary {
+  border: 1px solid #67a5eb;
+  color: #67a5eb;
+}
+.btn--secondary:hover {
+  background-color: rgba(103, 165, 235, 0.1);
+}
+.btn--text {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0;
+}
+.btn--text:hover {
+  color: #67a5eb;
+}
+.btn--full-width {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-input {
+  font-family: "Play", sans-serif;
+  font-size: 17px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #67a5eb;
+}
+.form-input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.form-input--error {
+  border-color: #e74c3c;
+}
+
+.form-error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}/*# sourceMappingURL=global.css.map */

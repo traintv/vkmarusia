@@ -1,0 +1,72 @@
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1040;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal-container {
+  position: relative;
+  max-width: 99%;
+  max-height: 93vh;
+}
+
+.modal {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 67px 44px;
+  width: 427px;
+  max-height: 93vh;
+  overflow-y: auto;
+  z-index: 1050;
+}
+.modal__content {
+  padding-top: 0;
+}
+.modal--mobile {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  margin: 0;
+}
+
+.modal__close {
+  position: absolute;
+  top: 0;
+  right: -67px;
+  width: 49px;
+  height: 49px;
+  background: white;
+  border-radius: 50%;
+  color: #333;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1051;
+}
+.modal__close:hover {
+  color: #67a5eb;
+  background-color: #67a5eb;
+  color: white;
+}
+.modal__close--mobile {
+  top: 12px;
+  right: 12px;
+  background-color: white;
+  color: #333;
+}
+.modal__close--mobile:hover {
+  color: #67a5eb;
+}/*# sourceMappingURL=Modal.css.map */

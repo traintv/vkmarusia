@@ -1,0 +1,111 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+
+  .form-group {
+    margin-bottom: $spacing-medium;
+  }
+  
+  .input-field {
+    margin-bottom: 9px;
+
+    &:nth-child(2) {
+      margin-bottom: 25px;
+    }
+    
+    &__wrapper {
+      position: relative;
+    }
+    
+    &__input {
+      width: 100%;
+      padding: 16px;
+      padding-left: 52px;
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      border-radius: 8px;
+      font-size: 18px;
+      color: #333;
+      line-height: 24px;
+      background-color: transparent;
+      
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+      }
+      
+      &::placeholder {
+        color: #999;
+      }
+      
+      // Добавляем иконки через псевдоэлементы
+      &[type="email"] {
+        background-image: url('/icons/emaillogin.svg');
+        background-repeat: no-repeat;
+        background-position: 13px center;
+        background-size: 24px;
+      }
+      
+      &[type="password"] {
+        background-image: url('/icons/key.svg');
+        background-repeat: no-repeat;
+        background-position: 15px center;
+        background-size: 24px;
+      }
+      &.error {
+        border-color: #FF7575;
+        border: 1px solid;
+        background-color: transparent !important;
+        
+        &[type="email"] {
+          background-image: url('/icons/emaillogin.svg'); // Здесь должна быть красная версия иконки
+          filter: invert(56%) sepia(71%) saturate(1304%) hue-rotate(314deg) brightness(107%) contrast(101%);
+        }
+        
+        &[type="password"] {
+          background-image: url('/icons/key.svg'); // Здесь должна быть красная версия иконки
+          filter: invert(56%) sepia(71%) saturate(1304%) hue-rotate(314deg) brightness(107%) contrast(101%);
+        }
+      }
+
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover, 
+      &:-webkit-autofill:focus, 
+      &:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+        -webkit-text-fill-color: #333 !important;
+        transition: background-color 5000s ease-in-out 0s;
+        background-color: transparent !important;
+      }
+    }
+    
+    &__error-text {
+      color: #FF7575;
+      font-size: $font-size-small;
+      margin-top: $spacing-xxsmall;
+    }
+  }
+  
+  &__error {
+    color: #FF7575;
+    margin-bottom: $spacing-medium;
+    font-size: $font-size-small;
+  }
+  
+  button[type="submit"] {
+    width: 100%;
+    margin-bottom: $spacing-medium;
+  }
+
+  .button--text {
+    display: flex;
+    justify-content: center;
+    color: #000000;
+    
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}

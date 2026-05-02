@@ -1,0 +1,114 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.top10-movies {
+  margin-bottom: 75px;
+  
+  &__title {
+    font-size: 40px;
+    margin-bottom: 59px;
+    text-align: left;
+  }
+  
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 58px;
+    row-gap: 56px;
+  }
+  
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+  }
+  
+  &__card {
+    position: relative;
+    border-radius: 16px;
+    overflow: visible;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    border: 1px solid transparent;
+    outline: none;
+    
+    &:hover, &:focus, &:focus-visible {
+      transform: scale(1.05);
+      box-shadow: 0 0 80px 0 rgba(255, 255, 255, 0.33);
+      border: 1px solid #fff;
+    }
+  }
+  
+  &__rank {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 62px;
+    height: 48px;
+    background-color: #ffffff;
+    border-radius: 50px;
+    color: #6a5dc2;
+    @include flex-center;
+    font-weight: 700;
+    font-size: 24px;
+    z-index: 1;
+  }
+  
+  &__poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 16px;
+    height: 100%;
+  }
+  
+  &__scroll-container {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: $spacing-medium;
+    padding-top: 12px;
+    padding-left: 12px;
+    gap: $spacing-small;
+    scrollbar-width: thin;
+    
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background-color: $color-primary;
+      border-radius: 4px;
+    }
+    
+    .top10-movies__card {
+      flex: 0 0 auto;
+      width: 140px;
+    }
+
+    @include mobile {
+      gap: 40px;
+    }
+  }
+  
+  &__loading {
+    text-align: center;
+    padding: $spacing-xxlarge;
+  }
+  
+  @include mobile {
+    &__grid {
+      display: none;
+    }
+
+    &__title {
+      font-size: 24px;
+      margin-bottom: 40px;
+    }
+  }
+  
+  @include desktop {
+    &__scroll-container {
+      display: none;
+    }
+  }
+}

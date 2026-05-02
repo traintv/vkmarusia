@@ -1,0 +1,236 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.movie-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0 40px 0;
+  
+  &__loading {
+    text-align: center;
+    padding: $spacing-xxlarge;
+  }
+}
+
+.movie-info {
+  @include flex(row, space-between, stretch);
+  margin-bottom: 23px;
+  background: transparent;
+  border-radius: $border-radius-large;
+  overflow: hidden;
+  
+  &__details {
+    flex: 1;
+    padding: 0;
+    @include flex(column, center, flex-start);
+    margin-right: 40px;
+  }
+  
+  &__meta {
+    @include flex(row, flex-start, center);
+    margin-bottom: $spacing-medium;
+    flex-wrap: wrap;
+    gap: 16px;
+    
+    & > * {
+      margin-right: 0;
+      margin-bottom: 0;
+      
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+  
+  &__title {
+    font-size: 48px;
+    margin-bottom: 11px;
+    line-height: 57px;
+  }
+  
+  &__plot {
+    margin-bottom: 55px;
+    font-size: 24px;
+    line-height: 35px;
+  }
+  
+  &__actions {
+    @include flex(row, flex-start, center);
+    
+    button {
+      margin-right: $spacing-medium;
+      
+      &:last-child {
+        margin-right: 0;
+      }
+
+      &.button--primary {
+        background-color: #67a5eb;
+
+        &:hover, &:focus, &:focus-visible, &:active {
+          background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419) !important;
+        }
+      }
+    }
+  }
+  
+  &__poster {
+    width: 40%;
+    position: relative;
+    overflow: hidden;
+    
+    &-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+  }
+  
+  &__favorite-active {
+    color: $color-favorite-active !important;
+  }
+  
+  &__year,
+  &__genre,
+  &__runtime {
+    color: $color-text-secondary;
+    font-size: 18px;
+    margin-right: 0;
+  }
+  
+  @include mobile {
+    flex-direction: column;
+    margin-bottom: 32px;
+    
+    &__poster {
+      width: 100%;
+      height: auto;
+      order: -1;
+      border-radius: 16px;
+      height: 100%;
+      margin-bottom: 24px;
+    }
+    
+    &__details {
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    &__meta {
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    &__title {
+      font-size: 24px;
+      margin-bottom: 12px;
+      line-height: 32px;
+    }
+
+    &__plot {
+      margin-bottom: 32px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    &__year, &__genre, &__runtime {
+      font-size: 14px;
+    }
+
+    &__actions {
+      margin-bottom: 0;
+
+      button {
+        &.button--primary {
+          padding: 16px 48px;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+.movie-details {
+  &__title {
+    font-size: $font-size-xlarge;
+    margin-bottom: 64px;
+  }
+  
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 328px 1fr; // Два столбца: 328px для свойства и остальное для значения
+    column-gap: 8px; // Отступ между столбцами
+  }
+  
+  &__item-label {
+    margin-bottom: 20px;
+    position: relative;
+    color: $color-text-secondary;
+    display: flex; // Используем flexbox для размещения текста и пунктира
+    align-items: baseline; // Выравниваем по базовой линии
+    
+    // Текст свойства
+    span {
+      white-space: nowrap; // Предотвращаем перенос строк
+    }
+    
+    // Пунктирная линия
+    &::after {
+      content: '';
+      flex-grow: 1; // Растягиваем, чтобы заполнить всё доступное пространство
+      border-bottom: 1px dotted rgba(255, 255, 255, .5);
+      margin-left: 8px; // Отступ от текста
+      margin-bottom: 0.5em; // Выравнивание по базовой линии
+    }
+  }
+  
+  &__item-value {
+    margin-bottom: 20px;
+    color: #fff;
+    font-weight: 500;
+    text-align: left; // Выравнивание по левому краю
+  }
+
+  @include mobile {
+    padding: 0 20px;
+    .movie-page {
+      padding: 0 20px;
+    }
+    
+
+    &__title {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    &__list {
+      display: block;
+    }
+
+    &__item-label {
+      margin-bottom: 4px;
+      font-size: 14px;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &__item-value {
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

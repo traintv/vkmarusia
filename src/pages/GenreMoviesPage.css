@@ -1,0 +1,81 @@
+.genre-movies-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.genre-movies-page__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.genre-movies-page__back-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: 0;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  position: relative;
+  top: -8px;
+}
+.genre-movies-page__back-button:hover {
+  transform: scale(1.1);
+}
+.genre-movies-page__back-button img {
+  width: 40px;
+  height: 40px;
+}
+.genre-movies-page__title {
+  text-align: left;
+  font-size: 48px;
+}
+.genre-movies-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.genre-movies-page__load-more {
+  text-align: center;
+}
+.genre-movies-page__load-more button {
+  background-color: #67a5eb !important;
+  color: white !important;
+}
+.genre-movies-page__load-more button:hover, .genre-movies-page__load-more button:focus, .genre-movies-page__load-more button:focus-visible, .genre-movies-page__load-more button:active {
+  background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419) !important;
+}
+.genre-movies-page__loading {
+  text-align: center;
+  padding: 60px;
+}
+@media (max-width: 767px) {
+  .genre-movies-page {
+    padding: 16px 20px 40px 20px;
+  }
+  .genre-movies-page__header {
+    margin-bottom: 40px;
+  }
+  .genre-movies-page__title {
+    font-size: 24px;
+  }
+  .genre-movies-page__grid {
+    gap: 16px;
+  }
+  .genre-movies-page__back-button {
+    width: 32px;
+    height: 32px;
+    margin-right: 0;
+    position: relative;
+    top: -8px;
+  }
+  .genre-movies-page__back-button img {
+    width: 32px;
+    height: 32px;
+  }
+}/*# sourceMappingURL=GenreMoviesPage.css.map */

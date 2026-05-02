@@ -1,0 +1,19 @@
+.genres-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 52px 0;
+}
+.genres-page__title {
+  text-align: left;
+  margin-bottom: 57px;
+  font-size: 48px;
+}
+@media (max-width: 767px) {
+  .genres-page {
+    padding: 16px 20px 40px 20px;
+  }
+  .genres-page__title {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+}/*# sourceMappingURL=GenresPage.css.map */

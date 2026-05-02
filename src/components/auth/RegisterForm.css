@@ -1,0 +1,89 @@
+.register-form__title {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #333;
+}
+.register-form .input-field {
+  margin-bottom: 16px;
+}
+.register-form .input-field:last-child {
+  margin-bottom: 26px;
+}
+.register-form .input-field__wrapper {
+  position: relative;
+}
+.register-form .input-field__input {
+  width: 100%;
+  padding: 16px 16px 13px 53px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  font-size: 18px;
+  color: #333;
+  background-color: transparent;
+}
+.register-form .input-field__input:focus {
+  outline: none;
+  border-color: #67a5eb;
+}
+.register-form .input-field__input::-moz-placeholder {
+  color: #999;
+}
+.register-form .input-field__input::placeholder {
+  color: #999;
+}
+.register-form .input-field__input[type=email] {
+  background-image: url("/icons/emaillogin.svg");
+  background-repeat: no-repeat;
+  background-position: 16px center;
+  background-size: 24px;
+}
+.register-form .input-field__input[type=password] {
+  background-image: url("/icons/key.svg");
+  background-repeat: no-repeat;
+  background-position: 16px center;
+  background-size: 22px;
+}
+.register-form .input-field__input[name=name], .register-form .input-field__input[name=surname] {
+  background-image: url("/icons/user.svg");
+  background-repeat: no-repeat;
+  background-position: 18px center;
+  background-size: 22px;
+}
+.register-form .input-field__input.error {
+  border-color: #FF7575;
+  border: 1px solid;
+  background-color: transparent !important;
+}
+.register-form .input-field__input.error[type=email], .register-form .input-field__input.error[type=password], .register-form .input-field__input.error[name=name], .register-form .input-field__input.error[name=surname] {
+  filter: invert(56%) sepia(71%) saturate(1304%) hue-rotate(314deg) brightness(107%) contrast(101%);
+}
+.register-form .input-field:-webkit-autofill, .register-form .input-field:-webkit-autofill:hover, .register-form .input-field:-webkit-autofill:focus, .register-form .input-field:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+  -webkit-text-fill-color: #333 !important;
+  -webkit-transition: background-color 5000s ease-in-out 0s;
+  transition: background-color 5000s ease-in-out 0s;
+  background-color: transparent !important;
+}
+.register-form .input-field__error-text {
+  color: #FF7575;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.register-form__error {
+  color: #FF7575;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+.register-form button[type=submit] {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.register-form .button--text {
+  display: block;
+  margin: 0 auto;
+  color: #000000;
+}
+.register-form .button--text:hover {
+  color: #67a5eb;
+}/*# sourceMappingURL=RegisterForm.css.map */

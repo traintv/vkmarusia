@@ -1,0 +1,187 @@
+.random-film {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  margin-bottom: 23px;
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  gap: 10px;
+}
+.random-film__info {
+  flex: 1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.random-film__meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+.random-film__meta > * {
+  margin-right: 0;
+}
+.random-film__meta > *:last-child {
+  margin-right: 0;
+}
+.random-film__title {
+  font-size: 48px;
+  margin-bottom: 11px;
+  line-height: 57px;
+}
+.random-film__description {
+  margin-bottom: 55px;
+  font-size: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 35px;
+}
+.random-film__actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+.random-film__actions button {
+  margin-right: 0;
+  outline: none;
+}
+.random-film__actions button:last-child {
+  margin-right: 0;
+}
+.random-film__actions--mobile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.random-film__actions--mobile button {
+  margin-right: 0;
+  margin-bottom: 16px;
+  outline: none;
+}
+.random-film__actions--mobile .random-film__actions-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.random-film__poster {
+  width: 40%;
+  position: relative;
+  overflow: hidden;
+}
+.random-film__poster-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.random-film__favorite-active {
+  color: #B4A9FF !important;
+}
+.random-film__year, .random-film__genre, .random-film__runtime {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  margin-right: 0;
+}
+.random-film__loading {
+  text-align: center;
+  padding: 60px;
+}
+.random-film--mobile {
+  flex-direction: column;
+}
+.random-film--mobile .random-film__poster {
+  width: 100%;
+  height: 300px;
+  border-radius: 16px;
+}
+.random-film--mobile .random-film__poster-img {
+  border-radius: 16px;
+}
+.random-film--mobile .random-film__info {
+  width: 100%;
+}
+.random-film--mobile .random-film__meta {
+  margin-bottom: 12px;
+}
+.random-film--mobile .random-film__year, .random-film--mobile .random-film__genre, .random-film--mobile .random-film__runtime {
+  font-size: 14px;
+}
+.random-film--mobile .random-film__title {
+  font-size: 24px;
+  margin-bottom: 12px;
+  line-height: 32px;
+}
+.random-film--mobile .random-film__description {
+  margin-bottom: 32px;
+  font-size: 18px;
+  line-height: 24px;
+}
+.random-film--mobile .random-film__actions--mobile button[variant=primary] {
+  margin-bottom: 16px;
+}
+.random-film--mobile .random-film__actions--mobile .random-film__actions-row {
+  gap: 16px;
+}
+.random-film--mobile .random-film__actions--mobile .random-film__actions-row button {
+  margin-bottom: 16px;
+}
+.random-film--mobile .random-film__actions--mobile .random-film__actions-row button[variant=secondary] {
+  padding: 16px 19px;
+}
+.random-film--mobile .random-film__actions--mobile .random-film__actions-row button[variant=icon] {
+  padding: 16px 20px;
+}
+@media (max-width: 767px) {
+  .random-film {
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+  .random-film .random-film__poster {
+    width: 100%;
+    height: 300px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  .random-film .random-film__poster-img {
+    border-radius: 16px;
+  }
+  .random-film .random-film__info {
+    width: 100%;
+  }
+  .random-film .random-film__meta {
+    margin-bottom: 12px;
+  }
+  .random-film .random-film__year, .random-film .random-film__genre, .random-film .random-film__runtime {
+    font-size: 14px;
+  }
+  .random-film .random-film__title {
+    font-size: 24px;
+    margin-bottom: 12px;
+    line-height: 32px;
+  }
+  .random-film .random-film__description {
+    margin-bottom: 32px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+}/*# sourceMappingURL=RandomFilm.css.map */

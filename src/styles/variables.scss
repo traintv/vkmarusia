@@ -1,0 +1,60 @@
+// Цвета
+$color-primary: #67a5eb;
+$color-secondary: #3d3b3c;
+$color-background-primary: transparent;
+$color-background-secondary: transparent;
+$color-text-primary: #ffffff;
+$color-text-secondary: rgba(255, 255, 255, 0.7);
+$color-error: #e74c3c;
+$color-success: #2ecc71;
+$color-rating: #4CAF50;
+$color-favorite-active: #B4A9FF;
+$color-favorite: #fff;
+$color-rank: #6a5dc2;
+
+// Градиенты
+$gradient-background: linear-gradient(180deg,#2787f533,#a393f533),linear-gradient(180deg,#000,#272424);
+
+// Типографика
+$font-family-primary: 'Play', sans-serif;
+$font-size-small: 12px;
+$font-size-normal: 17px;
+$font-size-medium: 18px;
+$font-size-large: 24px;
+$font-size-xlarge: 40px;
+$font-size-xxlarge: 48px;
+
+// Отступы
+$spacing-xxsmall: 4px;
+$spacing-xsmall: 8px;
+$spacing-small: 12px;
+$spacing-medium: 16px;
+$spacing-large: 24px;
+$spacing-xlarge: 40px;
+$spacing-xxlarge: 60px;
+
+// Радиусы
+$border-radius-small: 4px;
+$border-radius-medium: 8px;
+$border-radius-large: 16px;
+$border-radius-button: 28px;
+$border-radius-circle: 50%;
+
+// Тени
+$shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+$shadow-dark: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+// Брейкпоинты
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 992px;
+$breakpoint-large-desktop: 1200px;
+
+// Z-индексы
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-tooltip: 1060;

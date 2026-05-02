@@ -1,0 +1,100 @@
+.top10-movies {
+  margin-bottom: 75px;
+}
+.top10-movies__title {
+  font-size: 40px;
+  margin-bottom: 59px;
+  text-align: left;
+}
+.top10-movies__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 58px;
+  row-gap: 56px;
+}
+.top10-movies__row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+}
+.top10-movies__card {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  border: 1px solid transparent;
+  outline: none;
+}
+.top10-movies__card:hover, .top10-movies__card:focus, .top10-movies__card:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 80px 0 rgba(255, 255, 255, 0.33);
+  border: 1px solid #fff;
+}
+.top10-movies__rank {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 62px;
+  height: 48px;
+  background-color: #ffffff;
+  border-radius: 50px;
+  color: #6a5dc2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 24px;
+  z-index: 1;
+}
+.top10-movies__poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 16px;
+  height: 100%;
+}
+.top10-movies__scroll-container {
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  padding-top: 12px;
+  padding-left: 12px;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.top10-movies__scroll-container::-webkit-scrollbar {
+  height: 4px;
+}
+.top10-movies__scroll-container::-webkit-scrollbar-thumb {
+  background-color: #67a5eb;
+  border-radius: 4px;
+}
+.top10-movies__scroll-container .top10-movies__card {
+  flex: 0 0 auto;
+  width: 140px;
+}
+@media (max-width: 767px) {
+  .top10-movies__scroll-container {
+    gap: 40px;
+  }
+}
+.top10-movies__loading {
+  text-align: center;
+  padding: 60px;
+}
+@media (max-width: 767px) {
+  .top10-movies__grid {
+    display: none;
+  }
+  .top10-movies__title {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+}
+@media (min-width: 992px) {
+  .top10-movies__scroll-container {
+    display: none;
+  }
+}/*# sourceMappingURL=Top10Movies.css.map */

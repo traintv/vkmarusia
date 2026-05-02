@@ -1,0 +1,69 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.footer {
+  padding: 40px 16px;
+  background-color: transparent;
+  
+  &__social-links {
+    @include flex(row, flex-end, center);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+    gap: 24px;
+  }
+  
+  &__social-link {
+    width: 36px;
+    height: 36px;
+    @include flex-center;
+    justify-content: flex-end;
+    margin: 0;
+    border-radius: $border-radius-circle;
+    transition: transform 0.2s ease;
+    
+    img {
+      width: 36px;
+      height: 36px;
+    }
+    
+    &:hover, &:focus, &:focus-visible {
+      transform: scale(1.2);
+    }
+  }
+  
+  &--mobile {
+    .footer__social-links {
+      justify-content: flex-start;
+      padding: $spacing-medium;
+    }
+
+    .footer__social-link {
+      width: 24px;
+      height: 24px;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  @include mobile {
+    padding: 0px;
+    .footer__social-links {
+      padding: 24px 20px;
+      justify-content: flex-start;
+    }
+
+    .footer__social-link {
+      width: 24px;
+      height: 24px;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}

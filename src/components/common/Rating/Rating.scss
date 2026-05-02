@@ -1,0 +1,39 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.rating {
+  @include flex(row, flex-start, center);
+  background-color: $color-rating;
+  border-radius: 16px;
+  padding: 4px 12px;
+  gap: 5px;
+  
+  &__icon {
+    color: white;
+    margin-right: 0;
+    font-size: 18px;
+  }
+  
+  &__value {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+    // Цветовые варианты в зависимости от рейтинга
+  &--red {
+    background-color: #c82020; // 0.0 - 4.9
+  }
+  
+  &--gray {
+    background-color: #777; // 5.0 - 6.9
+  }
+  
+  &--green {
+    background-color: #308e21; // 7.0 - 7.9
+  }
+  
+  &--gold {
+    background-color: #a59400; // 8.0 и выше
+  }
+}

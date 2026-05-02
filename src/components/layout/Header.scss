@@ -1,0 +1,199 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.header {
+  padding: 30px 16px;
+  background-color: transparent;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  
+  @include flex(row, space-between, center);
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  
+  &__left {
+    @include flex(row, flex-start, center);
+  }
+  
+  &__logo {
+    margin-right: 80px;
+    
+    img {
+      height: 32px;
+    }
+  }
+  
+  &__nav {
+    @include flex(row, flex-start, center);
+    
+    &-link {
+      margin-right: 40px;
+      font-size: 24px;
+      position: relative;
+      padding-bottom: 2px;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 2px;
+        background-color: #dc5dfc;
+        transform: scaleX(0); // Начально скрыт
+        transition: transform 0.3s ease; // Плавное появление в течение 0.3 секунды
+      }
+      
+      &:hover, &:focus {
+        color: #ffffff;
+        
+        &::after {
+          transform: scaleX(1); // Показываем линию при наведении/фокусе
+        }
+      }
+    }
+  }
+  
+  &__right {
+    @include flex(row, flex-end, center);
+    width: 100%;
+  }
+  
+  &__search {
+    margin-right: 80px;
+    width: 100%;
+    
+    @include mobile {
+      display: none;
+    }
+    
+    // Стили для поиска
+    .search-input {
+      &__container {
+        border: 1px solid transparent; // Прозрачная граница по умолчанию
+        transition: border-color 0.3s ease; // Плавное изменение цвета границы
+        
+        &:hover, &:focus-within {
+          border-color: #b4a9ff; // Цвет границы при наведении/фокусе
+        }
+      }
+      
+      &__icon {
+        stroke: rgba(255, 255, 255, 0.5); // Цвет иконки по умолчанию
+        transition: stroke 0.3s ease; // Плавное изменение цвета
+      }
+      
+      &__container:hover &__icon,
+      &__container:focus-within &__icon {
+        stroke: #b4a9ff; // Цвет иконки при наведении/фокусе
+      }
+      
+      &__field {
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.5); // Цвет плейсхолдера по умолчанию
+          transition: color 0.3s ease; // Плавное изменение цвета
+        }
+        
+        &:hover::placeholder,
+        &:focus::placeholder {
+          color: rgba(255, 255, 255, 0.7); // Цвет плейсхолдера при наведении/фокусе
+        }
+      }
+    }
+  }
+  
+  &__login-button,
+  &__profile-button {
+    @include button-base;
+    background-color: transparent;
+    color: $color-text-primary;
+    padding: 0;
+    font-size: 24px;
+    position: relative;
+    transition: color 0.3s ease; // Плавное изменение цвета текста
+    
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background-color: #dc5dfc;
+      transform: scaleX(0); // Начально скрыт
+      transition: transform 0.3s ease; // Плавное появление в течение 0.3 секунды
+    }
+    
+    &:hover, &:focus {
+      color: #ffffff; // Белый цвет при наведении/фокусе
+      
+      &::after {
+        transform: scaleX(1); // Показываем линию при наведении/фокусе
+      }
+    }
+  }
+  
+  &__mobile-actions {
+    @include flex(row, flex-end, center);
+    display: none;
+    
+    @include mobile {
+      display: flex;
+      gap: 20px;
+    }
+  }
+  
+  &__mobile-button {
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    margin-left: $spacing-small;
+    border-radius: $border-radius-circle;
+    transition: background-color 0.3s ease; // Плавное изменение фона
+    
+    img {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.3s ease; // Плавное изменение размера
+    }
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      
+      img {
+        transform: scale(1.1); // Небольшое увеличение иконки при наведении
+      }
+    }
+
+    @include mobile {
+      width: 24px;
+      height: 24px;
+      margin-left: 0;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  
+  @include mobile {
+    padding: 16px 20px;
+    
+    &__nav {
+      display: none;
+    }
+
+    &__logo {
+      height: 18px;
+      width: 80px;
+
+      & img {
+      height: 18px;
+      width: 80px;
+      }
+    }
+  }
+}

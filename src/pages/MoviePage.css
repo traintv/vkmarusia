@@ -1,0 +1,210 @@
+.movie-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0 40px 0;
+}
+.movie-page__loading {
+  text-align: center;
+  padding: 60px;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  margin-bottom: 23px;
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.movie-info__details {
+  flex: 1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin-right: 40px;
+}
+.movie-info__meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.movie-info__meta > * {
+  margin-right: 0;
+  margin-bottom: 0;
+}
+.movie-info__meta > *:last-child {
+  margin-right: 0;
+}
+.movie-info__title {
+  font-size: 48px;
+  margin-bottom: 11px;
+  line-height: 57px;
+}
+.movie-info__plot {
+  margin-bottom: 55px;
+  font-size: 24px;
+  line-height: 35px;
+}
+.movie-info__actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.movie-info__actions button {
+  margin-right: 16px;
+}
+.movie-info__actions button:last-child {
+  margin-right: 0;
+}
+.movie-info__actions button.button--primary {
+  background-color: #67a5eb;
+}
+.movie-info__actions button.button--primary:hover, .movie-info__actions button.button--primary:focus, .movie-info__actions button.button--primary:focus-visible, .movie-info__actions button.button--primary:active {
+  background-color: rgb(57.9302325581, 138.3139534884, 229.0697674419) !important;
+}
+.movie-info__poster {
+  width: 40%;
+  position: relative;
+  overflow: hidden;
+}
+.movie-info__poster-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+.movie-info__favorite-active {
+  color: #B4A9FF !important;
+}
+.movie-info__year, .movie-info__genre, .movie-info__runtime {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  margin-right: 0;
+}
+@media (max-width: 767px) {
+  .movie-info {
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+  .movie-info__poster {
+    width: 100%;
+    height: auto;
+    order: -1;
+    border-radius: 16px;
+    height: 100%;
+    margin-bottom: 24px;
+  }
+  .movie-info__details {
+    width: 100%;
+    padding: 0 20px;
+  }
+  .movie-info__meta {
+    margin-bottom: 12px;
+    gap: 16px;
+  }
+  .movie-info__title {
+    font-size: 24px;
+    margin-bottom: 12px;
+    line-height: 32px;
+  }
+  .movie-info__plot {
+    margin-bottom: 32px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .movie-info__year, .movie-info__genre, .movie-info__runtime {
+    font-size: 14px;
+  }
+  .movie-info__actions {
+    margin-bottom: 0;
+  }
+  .movie-info__actions button.button--primary {
+    padding: 16px 48px;
+    font-size: 16px;
+  }
+}
+
+.movie-details__title {
+  font-size: 40px;
+  margin-bottom: 64px;
+}
+.movie-details__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 328px 1fr;
+  -moz-column-gap: 8px;
+       column-gap: 8px;
+}
+.movie-details__item-label {
+  margin-bottom: 20px;
+  position: relative;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: baseline;
+}
+.movie-details__item-label span {
+  white-space: nowrap;
+}
+.movie-details__item-label::after {
+  content: "";
+  flex-grow: 1;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.5);
+  margin-left: 8px;
+  margin-bottom: 0.5em;
+}
+.movie-details__item-value {
+  margin-bottom: 20px;
+  color: #fff;
+  font-weight: 500;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .movie-details {
+    padding: 0 20px;
+  }
+  .movie-details .movie-page {
+    padding: 0 20px;
+  }
+  .movie-details__title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .movie-details__list {
+    display: block;
+  }
+  .movie-details__item-label {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .movie-details__item-label::after {
+    display: none;
+  }
+  .movie-details__item-value {
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}/*# sourceMappingURL=MoviePage.css.map */

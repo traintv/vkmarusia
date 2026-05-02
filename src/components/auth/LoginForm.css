@@ -1,0 +1,91 @@
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+.login-form .form-group {
+  margin-bottom: 16px;
+}
+.login-form .input-field {
+  margin-bottom: 9px;
+}
+.login-form .input-field:nth-child(2) {
+  margin-bottom: 25px;
+}
+.login-form .input-field__wrapper {
+  position: relative;
+}
+.login-form .input-field__input {
+  width: 100%;
+  padding: 16px;
+  padding-left: 52px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  font-size: 18px;
+  color: #333;
+  line-height: 24px;
+  background-color: transparent;
+}
+.login-form .input-field__input:focus {
+  outline: none;
+  border-color: #67a5eb;
+}
+.login-form .input-field__input::-moz-placeholder {
+  color: #999;
+}
+.login-form .input-field__input::placeholder {
+  color: #999;
+}
+.login-form .input-field__input[type=email] {
+  background-image: url("/icons/emaillogin.svg");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  background-size: 24px;
+}
+.login-form .input-field__input[type=password] {
+  background-image: url("/icons/key.svg");
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  background-size: 24px;
+}
+.login-form .input-field__input.error {
+  border-color: #FF7575;
+  border: 1px solid;
+  background-color: transparent !important;
+}
+.login-form .input-field__input.error[type=email] {
+  background-image: url("/icons/emaillogin.svg");
+  filter: invert(56%) sepia(71%) saturate(1304%) hue-rotate(314deg) brightness(107%) contrast(101%);
+}
+.login-form .input-field__input.error[type=password] {
+  background-image: url("/icons/key.svg");
+  filter: invert(56%) sepia(71%) saturate(1304%) hue-rotate(314deg) brightness(107%) contrast(101%);
+}
+.login-form .input-field__input:-webkit-autofill, .login-form .input-field__input:-webkit-autofill:hover, .login-form .input-field__input:-webkit-autofill:focus, .login-form .input-field__input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+  -webkit-text-fill-color: #333 !important;
+  -webkit-transition: background-color 5000s ease-in-out 0s;
+  transition: background-color 5000s ease-in-out 0s;
+  background-color: transparent !important;
+}
+.login-form .input-field__error-text {
+  color: #FF7575;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.login-form__error {
+  color: #FF7575;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+.login-form button[type=submit] {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.login-form .button--text {
+  display: flex;
+  justify-content: center;
+  color: #000000;
+}
+.login-form .button--text:hover {
+  color: #67a5eb;
+}/*# sourceMappingURL=LoginForm.css.map */

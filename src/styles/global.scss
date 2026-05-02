@@ -1,0 +1,193 @@
+@import 'variables';
+@import 'mixins';
+
+// Импорт шрифта Play
+@import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: $font-family-primary;
+  font-size: $font-size-normal;
+  line-height: 1.5;
+  background: transparent;
+  color: $color-text-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $gradient-background;
+}
+
+a {
+  color: $color-text-primary;
+  text-decoration: none;
+  
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  
+  &:focus {
+    outline: none;
+  }
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: $spacing-medium;
+}
+
+h1 {
+  font-size: $font-size-xxlarge;
+}
+
+h2 {
+  font-size: $font-size-xlarge;
+}
+
+h3 {
+  font-size: $font-size-large;
+}
+
+p {
+  margin-bottom: $spacing-medium;
+}
+
+ul, ol {
+  padding-left: $spacing-large;
+  margin-bottom: $spacing-medium;
+}
+
+// Класс для основного контейнера
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-medium;
+  width: 100%;
+}
+
+// Стили для скроллбара
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-primary;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $color-primary;
+  }
+}
+
+// Общие стили для модальных окон
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: $z-index-modal-backdrop;
+  @include flex-center;
+  padding: $spacing-medium;
+}
+
+.modal {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 64px;
+  padding-left: 40px;
+  padding-right: 40px;
+  max-width: 99%;
+  width: 500px;
+  max-height: 100vh;
+  overflow-y: auto;
+  z-index: $z-index-modal;
+}
+
+.btn {
+  @include button-base;
+  
+  &--primary {
+    background-color: $color-primary;
+    color: white;
+    
+    &:hover {
+      background-color: darken($color-primary, 10%);
+    }
+  }
+  
+  &--secondary {
+    border: 1px solid $color-primary;
+    color: $color-primary;
+    
+    &:hover {
+      background-color: transparentize($color-primary, 0.9);
+    }
+  }
+  
+  &--text {
+    color: $color-text-secondary;
+    padding: 0;
+    
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  
+  &--full-width {
+    width: 100%;
+  }
+}
+
+.form-group {
+  margin-bottom: $spacing-medium;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-xsmall;
+  color: $color-text-secondary;
+}
+
+.form-input {
+  @include input-base;
+  
+  &--error {
+    border-color: $color-error;
+  }
+}
+
+.form-error {
+  color: $color-error;
+  font-size: $font-size-small;
+  margin-top: $spacing-xxsmall;
+}

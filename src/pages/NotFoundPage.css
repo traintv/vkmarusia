@@ -1,0 +1,19 @@
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  height: 70vh;
+  text-align: center;
+}
+.not-found-page__title {
+  font-size: 120px;
+  color: #67a5eb;
+  margin-bottom: 12px;
+}
+.not-found-page__message {
+  font-size: 24px;
+  margin-bottom: 40px;
+  color: rgba(255, 255, 255, 0.7);
+}/*# sourceMappingURL=NotFoundPage.css.map */

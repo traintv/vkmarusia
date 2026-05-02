@@ -1,0 +1,67 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.button {
+  @include button-base;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 28px;
+  padding: 16px 48px;
+  margin-bottom: 0;
+  
+  &--primary {
+    background-color: #67a5eb;
+    color: white;
+    
+    &:hover:not(:disabled), &:focus:not(:disabled), &:focus-visible:not(:disabled) {
+      background-color: darken($color-primary, 10%);
+    }
+  }
+  
+  &--secondary {
+    border: 1px solid #3d3b3c;
+    color: #ffffff;
+    background-color: #3d3b3c;
+    
+    &:hover:not(:disabled), &:focus:not(:disabled), &:focus-visible:not(:disabled) {
+      background-color: lighten(#3d3b3c, 10%);
+    }
+  }
+  
+  &--text {
+    background-color: transparent;
+    color: $color-text-primary;
+    padding: $spacing-small 0;
+    
+    &:hover:not(:disabled) {
+      color: $color-primary;
+    }
+  }
+  
+  &--icon {
+    max-width: 68px;
+    min-height: 56px;
+    padding: 16px 30px;
+    border-radius: 28px;
+    background-color: rgba(255, 255, 255, 0.1);
+    @include flex-center;
+    
+    &:hover:not(:disabled), &:focus:not(:disabled), &:focus-visible:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    .button__icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  &--full-width {
+    width: 100%;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

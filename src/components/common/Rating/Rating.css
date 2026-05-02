@@ -1,0 +1,33 @@
+.rating {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  background-color: #4CAF50;
+  border-radius: 16px;
+  padding: 4px 12px;
+  gap: 5px;
+}
+.rating__icon {
+  color: white;
+  margin-right: 0;
+  font-size: 18px;
+}
+.rating__value {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+.rating--red {
+  background-color: #c82020;
+}
+.rating--gray {
+  background-color: #777;
+}
+.rating--green {
+  background-color: #308e21;
+}
+.rating--gold {
+  background-color: #a59400;
+}/*# sourceMappingURL=Rating.css.map */
